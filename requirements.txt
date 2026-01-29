@@ -1,0 +1,10 @@
+# AI Call Agent Error Recovery System
+# No external dependencies required - all implemented from scratch
+
+# This project requires Python 3.7 or higher
+# No packages need to be installed via pip for the basic demo
+
+# Optional for extended features:
+python-dotenv>=1.0.0
+# pyyaml>=6.0
+# requests>=2.31.0

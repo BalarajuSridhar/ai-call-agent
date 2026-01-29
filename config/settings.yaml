@@ -1,0 +1,65 @@
+# config/settings.yaml
+retry:
+  max_attempts: 3
+  initial_delay: 5.0  # 5 seconds as per requirements
+  max_delay: 60.0
+  jitter: 0.1
+
+circuit_breaker:
+  failure_threshold: 5
+  recovery_timeout: 60.0
+  half_open_max_requests: 3
+
+health_check:
+  interval_seconds: 30
+  timeout_seconds: 5
+
+logging:
+  file_path: "logs/call_agent.log"
+  level: "INFO"
+  google_sheets:
+    enabled: false
+    # Credentials would go here in production
+
+alerts:
+  email:
+    enabled: true
+    smtp_server: "smtp.gmail.com"
+    port: 587
+    from_address: "alerts@yourapp.com"
+    to_addresses: ["admin@yourapp.com"]
+  
+  telegram:
+    enabled: true
+    bot_token: "${TELEGRAM_BOT_TOKEN}"
+    chat_id: "${TELEGRAM_CHAT_ID}"
+  
+  webhook:
+    enabled: true
+    url: "${WEBHOOK_URL}"
+    timeout_seconds: 10
+
+services:
+  elevenlabs:
+    api_key: "${ELEVENLABS_API_KEY}"
+    default_voice: "21m00Tcm4TlvDq8ikWAM"
+    stability: 0.75
+    similarity_boost: 0.75
+    quota_limit: 1000
+  
+  llm:
+    api_key: "${LLM_API_KEY}"
+    model: "gpt-4"
+    temperature: 0.7
+    max_tokens: 1000
+    quota_limit: 10000
+  
+  crm:
+    api_key: "${CRM_API_KEY}"
+    base_url: "https://api.crm.example.com"
+    timeout_seconds: 30
+
+agent:
+  max_concurrent_calls: 10
+  graceful_shutdown_timeout: 30
+  priority_levels: 3
